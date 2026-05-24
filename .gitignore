@@ -1,0 +1,7 @@
+.claude/
+node_modules/
+dist/
+*.log
+.env*
+data/*
+!data/.gitkeep

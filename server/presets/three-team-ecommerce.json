@@ -1,0 +1,49 @@
+{
+  "name": "three-team-ecommerce",
+  "description": "Three-team e-commerce slice: edge, orders, data. Exercises internal cross-team edges, a shared DB, and one external dependency (Stripe). Mixes rest, database, and cache dep types.",
+  "teams": [
+    { "id": "t-edge", "name": "edge-team" },
+    { "id": "t-orders", "name": "orders-team" },
+    { "id": "t-data", "name": "data-team" }
+  ],
+  "services": [
+    {
+      "id": "s-frontend",
+      "team_id": "t-edge",
+      "name": "frontend",
+      "health_format": "default"
+    },
+    {
+      "id": "s-orders",
+      "team_id": "t-orders",
+      "name": "orders-service",
+      "health_format": "schema"
+    },
+    {
+      "id": "s-inventory",
+      "team_id": "t-orders",
+      "name": "inventory-service",
+      "health_format": "default"
+    },
+    {
+      "id": "s-orders-db",
+      "team_id": "t-data",
+      "name": "orders-db",
+      "health_format": "otlp_only"
+    },
+    {
+      "id": "s-orders-cache",
+      "team_id": "t-data",
+      "name": "orders-cache",
+      "health_format": "otlp_only"
+    }
+  ],
+  "dependencies": [
+    { "id": "d-fe-orders", "from": "s-frontend", "to": "s-orders", "dep_type": "rest" },
+    { "id": "d-orders-db", "from": "s-orders", "to": "s-orders-db", "dep_type": "database" },
+    { "id": "d-orders-inv", "from": "s-orders", "to": "s-inventory", "dep_type": "rest" },
+    { "id": "d-orders-stripe", "from": "s-orders", "external_name": "stripe", "dep_type": "rest" },
+    { "id": "d-inv-db", "from": "s-inventory", "to": "s-orders-db", "dep_type": "database" },
+    { "id": "d-orders-cache", "from": "s-orders", "to": "s-orders-cache", "dep_type": "cache" }
+  ]
+}

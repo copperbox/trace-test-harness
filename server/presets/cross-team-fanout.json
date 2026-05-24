@@ -1,0 +1,58 @@
+{
+  "name": "cross-team-fanout",
+  "description": "Four teams with one upstream service fanning out across team boundaries. A shared infra service (postgres-main, data-team) is referenced by services owned by three different upstream teams. Designed to exercise depsera's cross-team auto-association.",
+  "teams": [
+    { "id": "t-api", "name": "api-team" },
+    { "id": "t-billing", "name": "billing-team" },
+    { "id": "t-notify", "name": "notify-team" },
+    { "id": "t-data", "name": "data-team" }
+  ],
+  "services": [
+    {
+      "id": "s-gateway",
+      "team_id": "t-api",
+      "name": "api-gateway",
+      "health_format": "default"
+    },
+    {
+      "id": "s-billing",
+      "team_id": "t-billing",
+      "name": "billing-service",
+      "health_format": "schema"
+    },
+    {
+      "id": "s-notify",
+      "team_id": "t-notify",
+      "name": "notify-service",
+      "health_format": "default"
+    },
+    {
+      "id": "s-search",
+      "team_id": "t-api",
+      "name": "search-service",
+      "health_format": "default"
+    },
+    {
+      "id": "s-postgres",
+      "team_id": "t-data",
+      "name": "postgres-main",
+      "health_format": "otlp_only"
+    },
+    {
+      "id": "s-redis",
+      "team_id": "t-data",
+      "name": "redis-main",
+      "health_format": "otlp_only"
+    }
+  ],
+  "dependencies": [
+    { "id": "d-gw-billing", "from": "s-gateway", "to": "s-billing", "dep_type": "rest" },
+    { "id": "d-gw-notify", "from": "s-gateway", "to": "s-notify", "dep_type": "grpc" },
+    { "id": "d-gw-search", "from": "s-gateway", "to": "s-search", "dep_type": "rest" },
+    { "id": "d-gw-redis", "from": "s-gateway", "to": "s-redis", "dep_type": "cache" },
+    { "id": "d-billing-pg", "from": "s-billing", "to": "s-postgres", "dep_type": "database" },
+    { "id": "d-notify-pg", "from": "s-notify", "to": "s-postgres", "dep_type": "database" },
+    { "id": "d-search-pg", "from": "s-search", "to": "s-postgres", "dep_type": "database" },
+    { "id": "d-billing-sendgrid", "from": "s-billing", "external_name": "sendgrid", "dep_type": "rest" }
+  ]
+}

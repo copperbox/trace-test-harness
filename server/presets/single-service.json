@@ -1,0 +1,17 @@
+{
+  "name": "single-service",
+  "description": "Smallest useful topology: one team, one service, no dependencies. Smoke-tests the harness end-to-end against a single depsera service.",
+  "teams": [
+    { "id": "t-solo", "name": "solo-team" }
+  ],
+  "services": [
+    {
+      "id": "s-solo-app",
+      "team_id": "t-solo",
+      "name": "solo-app",
+      "health_format": "default",
+      "emit_interval_ms": 5000
+    }
+  ],
+  "dependencies": []
+}

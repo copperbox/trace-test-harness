@@ -1,0 +1,77 @@
+.page {
+  padding: 1.5rem;
+  font-family: system-ui, sans-serif;
+}
+
+.toolbar {
+  margin-bottom: 1rem;
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  text-align: left;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid #ddd;
+  vertical-align: top;
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.badgeOn {
+  background: #d6f4d6;
+  color: #1a5e1a;
+}
+
+.badgeOff {
+  background: #f5d6d6;
+  color: #7a1a1a;
+}
+
+.detail {
+  background: #fafafa;
+  padding: 0.75rem 1rem;
+  border-left: 3px solid #888;
+}
+
+.error {
+  color: #b00020;
+  margin-top: 6px;
+}
+
+.banner {
+  padding: 0.75rem 1rem;
+  background: #fde2e2;
+  color: #7a1a1a;
+  border: 1px solid #f5b5b5;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+}
+
+.formRow {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.formRow input,
+.formRow textarea {
+  font: inherit;
+  padding: 4px 6px;
+  width: 100%;
+  max-width: 420px;
+}

@@ -1,0 +1,70 @@
+.page {
+  padding: 1.25rem 1.5rem;
+  font-family: system-ui, sans-serif;
+}
+
+.toolbar {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.toolbar select,
+.toolbar input,
+.toolbar button {
+  font: inherit;
+}
+
+.banner {
+  background: #fff5f5;
+  border: 1px solid #f5b7b7;
+  color: #8a1f1f;
+  padding: 0.5rem 0.75rem;
+  border-radius: 4px;
+  margin-bottom: 0.75rem;
+}
+
+.form {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 0.5rem;
+  background: #fafafa;
+  border: 1px solid #e5e5e5;
+  border-radius: 4px;
+  margin-bottom: 0.75rem;
+}
+
+.form label {
+  font-size: 0.85rem;
+  color: #444;
+}
+
+.listPanel {
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  color: #555;
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.listPanel ul {
+  list-style: none;
+  padding: 0;
+  margin: 0.25rem 0 0 0;
+}
+
+.listPanel li {
+  padding: 2px 0;
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.listPanel button {
+  font-size: 0.75rem;
+}
